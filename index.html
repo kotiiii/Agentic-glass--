@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agentic Glass v2</title>
+<meta name="claude:search" content="Demo of agentic-glass.js v2, a drop-in liquid glass script. Shows glass cards, chat bubbles, a swelling lens switch, a glass slider that tunes refraction live, a pouring menu, search input and nav bar over switchable colourful backdrops. Best in Chrome.">
+<style>
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;font-family:system-ui,sans-serif;color:#fff;overflow-x:hidden;background:#000}
+.bg{position:fixed;inset:0;z-index:-1;background-size:220px 220px;animation:mv 7s linear infinite}
+.bg.s0{background-image:repeating-linear-gradient(115deg,#1a0000 0 26px,#ff4a1c 26px 52px,#7a0d00 52px 80px,#ff9a3c 80px 96px)}
+.bg.s1{background-image:repeating-linear-gradient(115deg,#000a2a 0 26px,#2f6bff 26px 52px,#0b1f7a 52px 80px,#58d0ff 80px 96px)}
+.bg.s2{background-image:repeating-linear-gradient(0deg,#06262a 0 18px,#18c5b8 18px 20px),repeating-linear-gradient(90deg,#06262a 0 18px,#b6ff6b 18px 20px);background-size:40px 40px;animation:none}
+.bg.s3{background:conic-gradient(from 0deg at 30% 40%,#ff3c8e,#ffb43c,#3cff9a,#3c7bff,#c03cff,#ff3c8e);animation:spin 9s linear infinite}
+@keyframes mv{to{background-position:220px 0}}
+@keyframes spin{to{filter:hue-rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.bg{animation:none}}
+.wrap{max-width:480px;margin:0 auto;padding:18px 16px 110px;display:grid;gap:16px}
+h1{font:800 26px/1.1 system-ui;letter-spacing:-.02em;text-shadow:0 2px 14px #0008}
+h1 small{display:block;font:700 11px ui-monospace,monospace;letter-spacing:.16em;opacity:.85;margin-bottom:6px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips .ag-chip{cursor:pointer}
+.chips .ag-chip.on{--ag-bg:rgba(255,255,255,.42)}
+.msg{max-width:84%;font-size:15px;line-height:1.4;--ag-radius:22px;--ag-pad:12px 16px}
+.me{margin-left:auto}
+.lbl{font:700 11px ui-monospace,monospace;letter-spacing:.1em;opacity:.9}
+.agentic-glass.nav{position:fixed;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:448px;margin:0 auto}
+</style>
+</head>
+<body>
+<div class="bg s0" id="bg"></div>
+<div class="wrap">
+  <h1><small>AGENTIC GLASS · V2</small>One script.<br>One class.</h1>
+
+  <div class="chips" id="chips">
+    <span class="agentic-glass ag-chip on">Ember</span>
+    <span class="agentic-glass ag-chip">Blue</span>
+    <span class="agentic-glass ag-chip">Grid</span>
+    <span class="agentic-glass ag-chip">Rainbow</span>
+  </div>
+
+  <input class="agentic-glass ag-input" placeholder="Ask your agent anything...">
+
+  <div class="agentic-glass">
+    <div class="lbl" style="margin-bottom:6px">GLASS CARD</div>
+    <p style="font-size:15px;line-height:1.45">Stripes bend at the edge like a real lens. Press the switch and the thumb swells.</p>
+  </div>
+
+  <div class="agentic-glass" style="display:grid;gap:14px">
+    <div class="row"><span>Auto-reply to patients</span><div class="ag-switch on"></div></div>
+    <div class="row"><span>Send reminders</span><div class="ag-switch"></div></div>
+    <div><div class="lbl">REFRACTION</div><div class="ag-slider" id="rf" data-min="0" data-max="2" data-value="1"></div></div>
+  </div>
+
+  <div style="display:grid;gap:10px">
+    <div class="agentic-glass ag-dark msg">Build me a booking page for the clinic.</div>
+    <div class="agentic-glass ag-tint msg me">Done. Hero, services and an appointment form are ready.</div>
+  </div>
+
+  <div class="row" style="justify-content:flex-start;gap:12px">
+    <div class="ag-menu-wrap">
+      <button class="agentic-glass ag-btn" data-ag-toggle="#m1">Options ▾</button>
+      <div class="agentic-glass ag-menu" id="m1">
+        <div class="ag-item">Preview</div><div class="ag-item">Duplicate</div><div class="ag-item">Publish</div>
+      </div>
+    </div>
+    <button class="agentic-glass ag-btn ag-tint">Publish</button>
+  </div>
+</div>
+
+<div class="agentic-glass ag-nav nav">
+  <span class="on">Chat</span><span>Sites</span><span>Leads</span><span>Settings</span>
+</div>
+
+<script src="agentic-glass.js"></script>
+<script>
+const bg=document.getElementById("bg"),chips=[...document.querySelectorAll("#chips .ag-chip")];
+chips.forEach((c,i)=>c.addEventListener("click",()=>{bg.className="bg s"+i;chips.forEach(x=>x.classList.toggle("on",x===c));}));
+document.getElementById("rf").addEventListener("input",e=>AgenticGlass.set({strength:e.detail.value}));
+document.querySelectorAll(".ag-nav>span").forEach(s=>s.addEventListener("click",()=>{document.querySelectorAll(".ag-nav>span").forEach(x=>x.classList.toggle("on",x===s));}));
+</script>
+</body>
+</html>
